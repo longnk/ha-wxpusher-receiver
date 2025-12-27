@@ -1,0 +1,23 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "扫码绑定",
+                "description": "使用微信扫描二维码后提交\n![]({image})"
+            }
+        },
+        "error": {
+            "unknown_error": "未知错误"
+        },
+        "abort": {
+            "unknown_error": "未知错误"
+        }
+    },
+    "entity": {
+        "sensor": {
+            "message": {
+                "name": "最新消息"
+            }
+        }
+    }
+}

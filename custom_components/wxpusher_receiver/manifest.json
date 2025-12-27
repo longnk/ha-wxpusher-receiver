@@ -1,0 +1,13 @@
+{
+  "domain": "wxpusher_receiver",
+  "name": "wxpusher Receiver",
+  "codeowners": ["@longnk"],
+  "config_flow": true,
+  "dependencies": ["homeassistant", "http"],
+  "documentation": "https://github.com/longnk/ha-wxpusher-receiver",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/longnk/ha-wxpusher-receiver/issues",
+  "version": "0.0.1"
+}
+
