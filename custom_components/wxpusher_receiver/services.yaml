@@ -1,0 +1,12 @@
+get_detail:
+  description: 获取消息详情
+  fields:
+    url:
+      description: 消息url
+      required: true
+      selector:
+        text:
+    html:
+      description: 获取html格式的content
+      selector:
+        boolean:

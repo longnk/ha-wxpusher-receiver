@@ -4,7 +4,7 @@ import logging
 import websocket
 import time
 import threading
-
+from lxml import etree,html
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -158,3 +158,39 @@ class wxpusherAPI:
 		)
 		self.websocket = ws
 		ws.run_forever()
+
+	def getDetail(self, url, bhtml=False):
+		if not url.startswith(apiHost):
+			return
+		headers = {
+			'User-Agent': UserAgent
+		}
+		try:
+			result = {
+				"title": None,
+				"source": None,
+				"link": None,
+				"content": None
+			}
+			response = requests.get(url, headers=headers)
+			tree = html.fromstring(response.content)
+			container = tree.xpath('//*[@class="article-container"]')[0]
+			header = container.xpath('./header[@class="article-header"]')[0]
+			if oEle := header.xpath('./*[@class="article-title"]'):
+				result['title'] = oEle[0].text
+			if oEle := header.xpath('./*[@class="article-meta"]//*[@class="author-name"]'):
+				result['source'] = oEle[0].text
+			if oEle := header.xpath('./*[@class="article-meta"]/a[@href and contains(text(), "查看链接")]'):
+				result['link'] = oEle[-1].get("href")
+			if oEle := container.xpath('./main[@class="article-content"]'):
+				if oEle2 := oEle[0].xpath('./*[@class="markdown-section"]'):
+					oEle = oEle2
+				if bhtml:
+					result['content'] = ''.join([str(child) if type(child)==etree._ElementUnicodeResult else html.tostring(child, encoding='unicode') for child in oEle[0].xpath("node()")])
+				else:
+					result['content'] = oEle[0].text_content().lstrip()
+			return result
+		except Exception as e:
+			raise
+			pass
+
